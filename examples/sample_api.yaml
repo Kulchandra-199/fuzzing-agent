@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: Sample API for Testing
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /users:
+    post:
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                age:
+                  type: integer
+              required:
+                - username
+                - email
+      responses:
+        '200':
+          description: Success
+  /orders:
+    post:
+      summary: Create order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: integer
+                      quantity:
+                        type: integer
+                total:
+                  type: number
+              required:
+                - user_id
+                - items
+      responses:
+        '200':
+          description: Success
+
